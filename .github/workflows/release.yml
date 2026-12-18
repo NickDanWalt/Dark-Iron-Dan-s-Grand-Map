@@ -1,0 +1,22 @@
+name: Release
+
+# Push a tag such as v4.1 and GitHub builds the zip players download.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build addon zip
+        run: zip -r "DarkIronDansGrandMap-${GITHUB_REF_NAME}.zip" DarkIronDansGrandMap
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: DarkIronDansGrandMap-*.zip
+          generate_release_notes: true
