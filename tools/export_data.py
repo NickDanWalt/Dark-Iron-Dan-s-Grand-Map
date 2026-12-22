@@ -174,7 +174,12 @@ if a.data and os.path.exists(os.path.join(a.data, "dbc", "Lock.dbc")):
 for entry, name, lootid, typ, lock in q("SELECT entry,name,Data1,type,Data0 FROM gameobject_template WHERE type IN (3,25)"):
     if lootid in gloot:
         key = f"{name} - {place(gmaps.get(entry))}{SEP}g{entry}"
-        mark(key, "n" if typ == 25 or (typ == 3 and lock in nodelock) else "c", "g", entry)
+        kind = "c"
+        if typ == 25:
+            kind = "f"                                   # fishing school
+        elif typ == 3 and lock in nodelock:
+            kind = "h" if nodelock[lock] == 2 else "n"   # herb node, ore vein
+        mark(key, kind, "g", entry)
         pass_all, pass_nq = resolve(gloot[lootid]), resolve(gloot[lootid], nq=True)
         for item, p in pass_all.items():
             add(item, key, p * 100)
@@ -377,9 +382,9 @@ def write(f, var, lines):
         f.write(";(function(t)\n" + "\n".join(lines[i:i + 1000]) + f"\nend)({var})\n")
 
 with open(a.out, "w", encoding="utf-8") as f:
-    write(f, "MUTA_Sources", slines)
-    write(f, "MUTA_Items", items)
-    write(f, "MUTA_Spawns", spawns)
-    write(f, "MUTA_Zones", zlines)
-    write(f, "MUTA_Ext", elines)
+    write(f, "DIDGM_Sources", slines)
+    write(f, "DIDGM_Items", items)
+    write(f, "DIDGM_Spawns", spawns)
+    write(f, "DIDGM_Zones", zlines)
+    write(f, "DIDGM_Ext", elines)
 print(f"Wrote {len(items)} items, {len(sources)} sources, {len(spawns)} with map pins, {len(elines)} special costs")
