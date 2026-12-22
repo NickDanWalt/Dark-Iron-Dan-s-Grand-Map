@@ -1,14 +1,14 @@
 # Dark Iron Dan's Grand Map
 
 A World of Warcraft **3.3.5a** addon for AzerothCore servers. Search for any item and see where it
-comes from, with pins on a zone map. Type `/grandmap` (or `/dg`) in game.
+comes from, with pins on a zone map. Type `/grandmap` (or `/dg`, or the older `/muta`, when the old addon isn't installed) in game.
 
 ## Features
 
 - Search box over about 39,000 items; hover a result for its sources.
 - Click an item to open a map with the sources nearest to **you** first.
 - Category filters, each with its own icon: **Drop** (skull), **Vendor** (coin), **Chest** (box),
-  **Node** (pick: ore, herbs, fishing), **Dungeon** (key, at the dungeon entrance) and **Quest** (!).
+  **Node** (mining pick for ore, herb for plants, rod for fishing schools), **Dungeon** (key, at the dungeon entrance) and **Quest** (!).
 - Tick **Default** under a category to open the map on it next time.
 - Drop chances to two decimals, highest first; quest-only drops are marked.
 - Vendor stock and prices, such as "x5 for 1s 25c", including honor and token costs and limited stock.
@@ -20,6 +20,22 @@ comes from, with pins on a zone map. Type `/grandmap` (or `/dg`) in game.
 1. Download the zip from the **Releases** page.
 2. Put the `DarkIronDansGrandMap` folder in `World of Warcraft/Interface/AddOns/`.
 3. Restart the game.
+
+## Troubleshooting
+
+- **Not in the AddOns list?** The folder must be exactly `Interface\AddOns\DarkIronDansGrandMap`, with
+  `DarkIronDansGrandMap.toc` directly inside it. Common mistakes: a double folder after "Extract All"
+  (`AddOns\DarkIronDansGrandMap-v4.0\DarkIronDansGrandMap`), a name with a suffix such as `-main`, or copying
+  the zip or a single file instead of the folder. Use the zip from the Releases page, not **Code → Download ZIP**.
+- **Restart the game completely.** `/reload` does not find newly added addons.
+- **Greyed out?** Tick **Load out of date addons** on the character select AddOns screen.
+- **Still nothing?** Log in and type `/script print(GetAddOnInfo("DarkIronDansGrandMap"))`. A reason such as
+  `MISSING`, `DISABLED` or `INTERFACE_VERSION` points at the cause.
+- **Loaded but no window?** You should see a "loaded" message in chat at login. Type `/grandmap status`;
+  to see errors type `/console scriptErrors 1` and log in again.
+- **`/grandmap` does nothing but `/muta` works?** You probably still have the old `MoreUsefulThanAtlas` folder.
+  Delete it from `Interface\AddOns` and restart. This version warns about it in chat at login.
+- Built for the 3.3.5a client (build 12340).
 
 ## Use it with your own server's data
 
